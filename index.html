@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Brain Library — 논문 아카이브 그래프</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header id="toolbar">
+    <div class="toolbar-left">
+      <h1>🧠 Brain Library</h1>
+      <span class="subtitle">논문 아카이브 &amp; 읽은 흐름 그래프</span>
+    </div>
+    <div class="toolbar-right">
+      <input id="searchInput" type="search" placeholder="제목·저자 검색…" autocomplete="off" />
+      <button id="addNodeBtn" class="btn btn-primary" type="button">+ 새 논문</button>
+      <button id="fitViewBtn" class="btn" type="button" title="전체 보기">⤢ 전체보기</button>
+      <button id="exportBtn" class="btn" type="button" title="JSON으로 내보내기">내보내기</button>
+      <button id="importBtn" class="btn" type="button" title="JSON 불러오기">가져오기</button>
+      <input id="importFile" type="file" accept="application/json" hidden />
+      <button id="clearBtn" class="btn btn-danger" type="button" title="전체 삭제">전체삭제</button>
+    </div>
+  </header>
+
+  <div id="tagBar">
+    <span class="tag-bar-label">태그</span>
+    <div id="tagChips"></div>
+    <button id="addTagBtn" class="btn btn-tag" type="button">+ 태그</button>
+    <span id="tagHint" class="tag-hint hidden">태그를 클릭하면 관련 노드(1촌 이웃 포함)가 강조됩니다. 다시 클릭하면 해제.</span>
+  </div>
+
+  <main id="canvas">
+    <div id="world">
+      <svg id="edgesLayer"></svg>
+      <div id="nodesLayer"></div>
+    </div>
+    <div id="emptyHint">
+      <p>아직 등록된 논문이 없어요.</p>
+      <p>“+ 새 논문”을 눌러 첫 논문을 추가해보세요.</p>
+    </div>
+  </main>
+
+  <footer id="statusbar">
+    <span id="statsText">0개 논문 · 0개 연결</span>
+    <span class="hint">드래그: 이동 · 카드 우하단 점 드래그: 연결 · 마우스 오버: 메모 · 더블클릭: 편집 · 우클릭: 삭제 · 휠: 확대/축소</span>
+  </footer>
+
+  <!-- fixed-position overlay layer for popovers (memo / edge-label editors) -->
+  <div id="overlayLayer"></div>
+
+  <!-- Node edit modal -->
+  <div id="nodeModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2 id="nodeModalTitle">새 논문 추가</h2>
+      <label>제목 <span class="req">*</span>
+        <input id="fieldTitle" type="text" maxlength="200" placeholder="논문 제목" />
+      </label>
+      <label>저자
+        <input id="fieldAuthors" type="text" maxlength="200" placeholder="예: Vaswani et al." />
+      </label>
+      <label>연도
+        <input id="fieldYear" type="text" maxlength="20" placeholder="예: 2017" />
+      </label>
+      <label>링크(URL)
+        <input id="fieldUrl" type="url" maxlength="500" placeholder="https://arxiv.org/abs/..." />
+      </label>
+      <label>메모
+        <textarea id="fieldMemo" rows="4" placeholder="간단한 메모…"></textarea>
+      </label>
+      <label>태그
+        <div id="fieldTagPicker" class="tag-picker"></div>
+      </label>
+      <div class="modal-actions">
+        <button id="nodeDeleteBtn" class="btn btn-danger" type="button">삭제</button>
+        <div class="spacer"></div>
+        <button id="nodeCancelBtn" class="btn" type="button">취소</button>
+        <button id="nodeSaveBtn" class="btn btn-primary" type="button">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
